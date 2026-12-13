@@ -1,7 +1,7 @@
 {
     "name": "marekskopal/typo3-mailchimp",
     "type": "typo3-cms-extension",
-    "description": "Simple Mailchimp newsletter subscription form for TYPO3 CMS",
+    "description": "Mailchimp - Simple Mailchimp newsletter subscription form for TYPO3 CMS",
     "keywords": [
         "TYPO3",
         "mailchimp",
@@ -38,7 +38,11 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "ms_mailchimp"
+            "extension-key": "ms_mailchimp",
+            "version": "1.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     },
     "config": {
