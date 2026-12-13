@@ -47,6 +47,7 @@ TypoScript Sets (TYPO3 13+) are in `Configuration/Sets/MsMailchimp/`. Required s
 
 ```typoscript
 plugin.tx_msmailchimp.settings.apiKey = YOUR_MAILCHIMP_API_KEY
+# serverPrefix is optional: when empty it is derived from the part of apiKey after the dash
 plugin.tx_msmailchimp.settings.serverPrefix = us1
 plugin.tx_msmailchimp.settings.listId = YOUR_AUDIENCE_LIST_ID
 ```

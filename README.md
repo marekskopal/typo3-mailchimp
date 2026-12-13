@@ -52,6 +52,7 @@ plugin.tx_msmailchimp.settings {
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `settings.apiKey` | - | Mailchimp API key (required) |
+| `settings.serverPrefix` | - | Mailchimp data center, e.g. `us14` (optional; derived from the part of the API key after the dash when empty) |
 | `settings.listId` | - | Mailchimp Audience/List ID (required) |
 | `view.templateRootPath` | EXT:ms_mailchimp/Resources/Private/Templates/ | Path to templates |
 | `view.partialRootPath` | EXT:ms_mailchimp/Resources/Private/Partials/ | Path to partials |
