@@ -121,10 +121,30 @@ readonly class MailchimpClient
             $settings = $configuration['plugin.']['tx_msmailchimp.']['settings.'];
         }
 
+        $apiKey = isset($settings['apiKey']) && is_string($settings['apiKey']) ? trim($settings['apiKey']) : '';
+
+        $serverPrefix = isset($settings['serverPrefix']) && is_string($settings['serverPrefix'])
+            ? trim($settings['serverPrefix'])
+            : '';
+        if ($serverPrefix === '') {
+            $serverPrefix = $this->getServerPrefixFromApiKey($apiKey);
+        }
+
         return [
-            'apiKey' => isset($settings['apiKey']) && is_string($settings['apiKey']) ? $settings['apiKey'] : '',
-            'serverPrefix' => isset($settings['serverPrefix']) ? $settings['serverPrefix'] : '',
+            'apiKey' => $apiKey,
+            'serverPrefix' => $serverPrefix,
             'listId' => isset($settings['listId']) && is_string($settings['listId']) ? $settings['listId'] : '',
         ];
+    }
+
+    /** Mailchimp API keys end with the data center, e.g. "abc123-us14" → "us14". */
+    private function getServerPrefixFromApiKey(string $apiKey): string
+    {
+        $dashPosition = strrpos($apiKey, '-');
+        if ($dashPosition === false) {
+            return '';
+        }
+
+        return substr($apiKey, $dashPosition + 1);
     }
 }
